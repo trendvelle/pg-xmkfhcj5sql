@@ -9,23 +9,27 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <style>
-:root{--bg:#0b0a08;--bg2:#12100c;--card:#171410;--card2:#1e1a14;--line:#2b251b;--txt:#f4efe3;--muted:#a99e89;--gold:#d8b36a;--gold2:#b9925c;--golddim:rgba(216,179,106,.13);--green:#7bc98a;--red:#e07a6a;--r:18px}
+:root{--bg:#0b0a08;--bg2:#12100c;--card:#171410;--card2:#1e1a14;--line:#2b251b;--txt:#f4efe3;--muted:#a99e89;--gold:#d8b36a;--gold2:#b9925c;--golddim:rgba(216,179,106,.13);--green:#7bc98a;--red:#e07a6a;--r:18px;--glow:radial-gradient(60% 40% at 50% 0%,rgba(216,179,106,.08),transparent 70%);--headerbg:rgba(11,10,8,.82);--sumbar:rgba(18,16,12,.96);--ongold:#191307;--avt:linear-gradient(135deg,#2c2517,#171410);--ph:#6d6350;--ctaglow:0 8px 26px rgba(216,179,106,.22);--redline:#5a2c25;--shadow:0 10px 30px rgba(0,0,0,.5);--font:'Cairo',sans-serif}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{background:var(--bg);color:var(--txt);font-family:'Cairo',sans-serif;min-height:100vh;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;background:radial-gradient(60% 40% at 50% 0%,rgba(216,179,106,.08),transparent 70%);pointer-events:none}
+body{background:var(--bg);color:var(--txt);font-family:var(--font);min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:var(--glow);pointer-events:none}
 a{color:var(--gold);text-decoration:none}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;font-size:15px}
 input,select{font-family:inherit;background:var(--bg2);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:13px 15px;font-size:15px;width:100%;outline:none;transition:border-color .2s}
 input:focus,select:focus{border-color:var(--gold2)}
-input::placeholder{color:#6d6350}
+input::placeholder{color:var(--ph)}
 .wrap{max-width:520px;margin:0 auto;padding:0 18px 150px;position:relative}
-header.top{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(11,10,8,.82);border-bottom:1px solid var(--line)}
+header.top{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:var(--headerbg);border-bottom:1px solid var(--line)}
 .topin{max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:12px 18px}
 .logo{font-weight:900;font-size:21px;letter-spacing:.5px}
 .logo b{color:var(--gold)}
 .logo small{display:block;font-size:10px;color:var(--muted);font-weight:600;letter-spacing:2px}
 .topsp{flex:1}
 .tbtn{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700;color:var(--txt);background:var(--card)}
+.tbtn svg{width:16px;height:16px;vertical-align:-3px}
+.picon{color:var(--gold);display:grid;place-items:center;flex-shrink:0}
+.picon svg{width:26px;height:26px}
+.avt svg{width:22px;height:22px}
 .tbtn.on{background:var(--golddim);border-color:var(--gold2);color:var(--gold)}
 .hero{padding:34px 0 8px;text-align:center}
 .hero .kick{color:var(--gold);font-weight:700;letter-spacing:3px;font-size:12px}
@@ -47,8 +51,8 @@ header.top{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);backgroun
 .card .meta{color:var(--muted);font-size:12.5px;margin-top:2px}
 .card .price{color:var(--gold);font-weight:800;font-size:16px;white-space:nowrap}
 .ck{width:26px;height:26px;border-radius:9px;border:1.5px solid var(--line);display:grid;place-items:center;color:transparent;flex-shrink:0;transition:.2s}
-.card.sel .ck{background:var(--gold);border-color:var(--gold);color:#191307;font-weight:900}
-.avt{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#2c2517,#171410);border:1px solid var(--line);display:grid;place-items:center;font-weight:900;color:var(--gold);font-size:18px;flex-shrink:0}
+.card.sel .ck{background:var(--gold);border-color:var(--gold);color:var(--ongold);font-weight:900}
+.avt{width:46px;height:46px;border-radius:14px;background:var(--avt);border:1px solid var(--line);display:grid;place-items:center;font-weight:900;color:var(--gold);font-size:18px;flex-shrink:0}
 .dates{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;scrollbar-width:none}
 .dates::-webkit-scrollbar{display:none}
 .date{min-width:64px;text-align:center;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 6px;color:var(--muted)}
@@ -60,12 +64,12 @@ header.top{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);backgroun
 .slot.on{border-color:var(--gold);background:var(--golddim);color:var(--gold)}
 .slot.taken{opacity:.32;text-decoration:line-through;pointer-events:none}
 .seclabel{font-weight:800;font-size:14px;margin:18px 0 10px;color:var(--gold)}
-.summary{position:fixed;bottom:0;left:0;right:0;z-index:60;background:rgba(18,16,12,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+.summary{position:fixed;bottom:0;left:0;right:0;z-index:60;background:var(--sumbar);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
 .sumin{max-width:520px;margin:0 auto;padding:13px 18px calc(13px + env(safe-area-inset-bottom))}
 .sumrow{display:flex;justify-content:space-between;align-items:baseline;font-size:13.5px;color:var(--muted);margin-bottom:2px}
 .sumrow b{color:var(--txt);font-size:15px}
 .sumrow .gold{color:var(--gold);font-weight:900;font-size:19px}
-.cta{width:100%;margin-top:10px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#191307;font-weight:900;font-size:16.5px;padding:15px;border-radius:15px;box-shadow:0 8px 26px rgba(216,179,106,.22)}
+.cta{width:100%;margin-top:10px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--ongold);font-weight:900;font-size:16.5px;padding:15px;border-radius:15px;box-shadow:var(--ctaglow)}
 .cta:disabled{opacity:.4;box-shadow:none}
 .cta2{width:100%;margin-top:9px;border:1px solid var(--line);color:var(--txt);font-weight:800;padding:13px;border-radius:15px;background:var(--card)}
 .field{margin-bottom:12px}
@@ -97,13 +101,13 @@ header.top{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);backgroun
 .stat span{font-size:11px;color:var(--muted)}
 .mini{font-size:12px;padding:7px 12px;border-radius:10px;border:1px solid var(--line);font-weight:800;color:var(--muted)}
 .mini.gold{border-color:var(--gold2);color:var(--gold)}
-.mini.red{border-color:#5a2c25;color:var(--red)}
+.mini.red{border-color:var(--redline);color:var(--red)}
 .rowedit{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
 .center{text-align:center}
 .muted{color:var(--muted)}
 .spin{display:inline-block;width:20px;height:20px;border:2.5px solid var(--line);border-top-color:var(--gold);border-radius:50%;animation:sp 1s linear infinite;vertical-align:middle}
 @keyframes sp{to{transform:rotate(360deg)}}
-.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:99;background:var(--card2);border:1px solid var(--gold2);color:var(--txt);border-radius:12px;padding:11px 20px;font-weight:700;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:99;background:var(--card2);border:1px solid var(--gold2);color:var(--txt);border-radius:12px;padding:11px 20px;font-weight:700;font-size:14px;box-shadow:var(--shadow)}
 </style>
 </head>
 <body>
@@ -111,6 +115,7 @@ header.top{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);backgroun
   <div class="logo" id="logo"></div>
   <div class="topsp"></div>
   <button class="tbtn" id="btnMy" onclick="go('#/my')"></button>
+  <button class="tbtn" id="btnTheme" onclick="toggleTheme()"></button>
   <button class="tbtn" id="btnLang" onclick="toggleLang()"></button>
 </div></header>
 <div class="wrap" id="app"><div class="center" style="padding:60px 0"><span class="spin"></span></div></div>
@@ -125,6 +130,37 @@ const SITE={brandAr:'أمير',brandEn:'EMIR',subAr:'صالون حلاقة رج�
  kickAr:'صالون أمير · وسط البلد',kickEn:'EMIR · DOWNTOWN',
  phone:'01000000000',addrAr:'وسط البلد، القاهرة — الشارع الرئيسي',addrEn:'Downtown Cairo — Main St',
  openH:12,closeH:23,stepMin:30,daysAhead:14};
+/* ===== THEMES: swap colors / font per shop here; brand & logo live in SITE above ===== */
+const THEMES={
+ dark:{font:"'Cairo',sans-serif",vars:{}},
+ light:{font:"'Cairo',sans-serif",vars:{
+  '--bg':'#f6f4ef','--bg2':'#ffffff','--card':'#ffffff','--card2':'#faf8f3',
+  '--line':'#e5dfd0','--txt':'#221c12','--muted':'#7d7461',
+  '--gold':'#a5812f','--gold2':'#bf9a44','--golddim':'rgba(165,129,47,.10)',
+  '--green':'#2e7d4f','--red':'#c0452f',
+  '--glow':'radial-gradient(60% 40% at 50% 0%,rgba(165,129,47,.12),transparent 70%)',
+  '--headerbg':'rgba(246,244,239,.88)','--sumbar':'rgba(255,255,255,.96)',
+  '--ongold':'#241d0e','--avt':'linear-gradient(135deg,#f4ecd8,#e9ddbf)',
+  '--ph':'#b5ab92','--ctaglow':'0 8px 26px rgba(165,129,47,.30)',
+  '--redline':'#eec9c1','--shadow':'0 10px 30px rgba(70,58,25,.18)'}}
+};
+const ICONS={
+ sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>',
+ moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 14.2A8.6 8.6 0 1 1 9.8 3.4a7 7 0 1 0 10.8 10.8z"/></svg>',
+ cash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2.5" y="6.5" width="19" height="11" rx="2.2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.7v.01M18 14.3v.01"/></svg>',
+ card:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2.5" y="5.5" width="19" height="13" rx="2.2"/><path d="M2.5 10h19M6 14.6h5"/></svg>',
+ bolt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.2 2.5 4.8 13.6h5.4L9.6 21.5l8.6-11.4h-5.6z"/></svg>'
+};
+const SHOP_THEME='dark';
+let theme=localStorage.getItem('emirTheme')||SHOP_THEME;
+function applyTheme(){
+  const r=document.documentElement.style;
+  [...r].forEach(p=>{if(p.startsWith('--'))r.removeProperty(p)});
+  const th=THEMES[theme]||THEMES.dark;
+  Object.entries(th.vars).forEach(([k,v])=>r.setProperty(k,v));
+  const b=document.getElementById('btnTheme');if(b)b.innerHTML=theme==='dark'?ICONS.sun:ICONS.moon;
+}
+function toggleTheme(){theme=theme==='dark'?'light':'dark';localStorage.setItem('emirTheme',theme);applyTheme()}
 const sb=supabase.createClient(SUPA_URL,SUPA_KEY);
 /* ===== i18n ===== */
 const L={
@@ -274,7 +310,7 @@ function toggleServ(id){
 function vTime(){
   let h=`<div class="stepttl">${t('s2')}</div><div class="stepsub">${t('s2b')}</div>
   <div class="seclabel">${t('bbarber')}</div>
-  <div class="card ${B.barber===null?'sel':''}" onclick="pickBarber(null)"><div class="avt">⚡</div><div class="grow"><h3>${t('anybarber')}</h3><div class="meta">${t('anyb')}</div></div><div class="ck">✓</div></div>
+  <div class="card ${B.barber===null?'sel':''}" onclick="pickBarber(null)"><div class="avt">${ICONS.bolt}</div><div class="grow"><h3>${t('anybarber')}</h3><div class="meta">${t('anyb')}</div></div><div class="ck">✓</div></div>
   ${barbers.map(b=>`<div class="card ${B.barber===b.id?'sel':''}" onclick="pickBarber('${b.id}')"><div class="avt">${esc(nm(b)[0])}</div><div class="grow"><h3>${esc(nm(b))}</h3></div><div class="ck">✓</div></div>`).join('')}
   <div class="seclabel">${t('pickdate')}</div>
   <div class="dates">${Array.from({length:SITE.daysAhead},(_,i)=>{const d=todayStr(i);return `<button class="date ${B.date===d?'on':''}" onclick="pickDate('${d}')">${dName(d)}<b>${dNum(d)}</b></button>`}).join('')}</div>`;
@@ -290,8 +326,8 @@ async function pickBarber(id){B.barber=id;B.time=null;render()}
 async function pickDate(d){B.date=d;B.time=null;render();await loadBusy(d);render()}
 function vPay(){
   return `<div class="stepttl">${t('s3')}</div><div class="stepsub">${t('s3b')}</div>
-  <div class="card sel payopt"><div class="ck">✓</div><div class="grow"><h3>${t('paystore')}<span class="badge">${lang==='ar'?'المتاح دلوقتي':'available'}</span></h3><div class="meta">${t('paysub')}</div></div><div style="font-size:24px">💵</div></div>
-  <div class="card payopt soon"><div class="ck"></div><div class="grow"><h3>${t('paysoon')}<span class="badge">${t('soon')}</span></h3><div class="meta">Paymob / Kashier</div></div><div style="font-size:24px">💳</div></div>
+  <div class="card sel payopt"><div class="ck">✓</div><div class="grow"><h3>${t('paystore')}<span class="badge">${lang==='ar'?'المتاح دلوقتي':'available'}</span></h3><div class="meta">${t('paysub')}</div></div><div class="picon">${ICONS.cash}</div></div>
+  <div class="card payopt soon"><div class="ck"></div><div class="grow"><h3>${t('paysoon')}<span class="badge">${t('soon')}</span></h3><div class="meta">Paymob / Kashier</div></div><div class="picon">${ICONS.card}</div></div>
   <div class="seclabel">${t('disch')}</div>
   <div class="disc"><input id="dcode" placeholder="${t('discph')}" value="${B.disc||''}" ${B.disc?'disabled':''}><button onclick="applyDisc()">${t('apply')}</button></div>
   <div class="msg ${B.disc?'ok':''}" id="dmsg">${B.disc?t('discok')+' '+B.disc+' ('+B.discPct+'%)':''}</div>`;
@@ -567,6 +603,7 @@ async function checkAdmin(){
   isAdmin=!!(data&&data.user&&data.user.app_metadata&&data.user.app_metadata.role==='admin');
 }
 async function init(){
+  applyTheme();
   const {data}=await sb.auth.getSession();
   session=data.session;
   if(session){const md=session.user.user_metadata||{};profile={name:md.name||'',phone:md.phone||''};await checkAdmin()}
