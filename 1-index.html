@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أمير | احجز كرسيك</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<style>
+:root{--bg:#0b0a08;--bg2:#12100c;--card:#171410;--card2:#1e1a14;--line:#2b251b;--txt:#f4efe3;--muted:#a99e89;--gold:#d8b36a;--gold2:#b9925c;--golddim:rgba(216,179,106,.13);--green:#7bc98a;--red:#e07a6a;--r:18px}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--txt);font-family:'Cairo',sans-serif;min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(60% 40% at 50% 0%,rgba(216,179,106,.08),transparent 70%);pointer-events:none}
+a{color:var(--gold);text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;font-size:15px}
+input,select{font-family:inherit;background:var(--bg2);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:13px 15px;font-size:15px;width:100%;outline:none;transition:border-color .2s}
+input:focus,select:focus{border-color:var(--gold2)}
+input::placeholder{color:#6d6350}
+.wrap{max-width:520px;margin:0 auto;padding:0 18px 150px;position:relative}
+header.top{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(11,10,8,.82);border-bottom:1px solid var(--line)}
+.topin{max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:12px 18px}
+.logo{font-weight:900;font-size:21px;letter-spacing:.5px}
+.logo b{color:var(--gold)}
+.logo small{display:block;font-size:10px;color:var(--muted);font-weight:600;letter-spacing:2px}
+.topsp{flex:1}
+.tbtn{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700;color:var(--txt);background:var(--card)}
+.tbtn.on{background:var(--golddim);border-color:var(--gold2);color:var(--gold)}
+.hero{padding:34px 0 8px;text-align:center}
+.hero .kick{color:var(--gold);font-weight:700;letter-spacing:3px;font-size:12px}
+.hero h1{font-size:34px;font-weight:900;line-height:1.25;margin:10px 0 6px}
+.hero p{color:var(--muted);font-size:14.5px}
+.stepsbar{display:flex;gap:6px;justify-content:center;margin:20px 0 24px}
+.stepsbar i{flex:1;max-width:52px;height:4px;border-radius:4px;background:var(--line);transition:.3s}
+.stepsbar i.done{background:var(--gold)}
+.stepttl{font-size:20px;font-weight:800;margin:6px 0 4px}
+.stepsub{color:var(--muted);font-size:13.5px;margin-bottom:16px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;font-weight:700;color:var(--muted)}
+.chip.on{background:var(--golddim);border-color:var(--gold2);color:var(--gold)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:15px 16px;margin-bottom:11px;display:flex;align-items:center;gap:13px;transition:border-color .2s,background .2s}
+.card.sel{border-color:var(--gold);background:linear-gradient(135deg,var(--golddim),transparent 60%),var(--card)}
+.card .grow{flex:1}
+.card h3{font-size:16px;font-weight:800}
+.card .meta{color:var(--muted);font-size:12.5px;margin-top:2px}
+.card .price{color:var(--gold);font-weight:800;font-size:16px;white-space:nowrap}
+.ck{width:26px;height:26px;border-radius:9px;border:1.5px solid var(--line);display:grid;place-items:center;color:transparent;flex-shrink:0;transition:.2s}
+.card.sel .ck{background:var(--gold);border-color:var(--gold);color:#191307;font-weight:900}
+.avt{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#2c2517,#171410);border:1px solid var(--line);display:grid;place-items:center;font-weight:900;color:var(--gold);font-size:18px;flex-shrink:0}
+.dates{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;scrollbar-width:none}
+.dates::-webkit-scrollbar{display:none}
+.date{min-width:64px;text-align:center;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 6px;color:var(--muted)}
+.date b{display:block;font-size:18px;color:var(--txt);margin-top:2px}
+.date.on{border-color:var(--gold);background:var(--golddim);color:var(--gold)}
+.date.on b{color:var(--gold)}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.slot{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:11px 4px;text-align:center;font-weight:700;font-size:14px}
+.slot.on{border-color:var(--gold);background:var(--golddim);color:var(--gold)}
+.slot.taken{opacity:.32;text-decoration:line-through;pointer-events:none}
+.seclabel{font-weight:800;font-size:14px;margin:18px 0 10px;color:var(--gold)}
+.summary{position:fixed;bottom:0;left:0;right:0;z-index:60;background:rgba(18,16,12,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+.sumin{max-width:520px;margin:0 auto;padding:13px 18px calc(13px + env(safe-area-inset-bottom))}
+.sumrow{display:flex;justify-content:space-between;align-items:baseline;font-size:13.5px;color:var(--muted);margin-bottom:2px}
+.sumrow b{color:var(--txt);font-size:15px}
+.sumrow .gold{color:var(--gold);font-weight:900;font-size:19px}
+.cta{width:100%;margin-top:10px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#191307;font-weight:900;font-size:16.5px;padding:15px;border-radius:15px;box-shadow:0 8px 26px rgba(216,179,106,.22)}
+.cta:disabled{opacity:.4;box-shadow:none}
+.cta2{width:100%;margin-top:9px;border:1px solid var(--line);color:var(--txt);font-weight:800;padding:13px;border-radius:15px;background:var(--card)}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.disc{display:flex;gap:8px}
+.disc input{flex:1}
+.disc button{border:1px solid var(--gold2);color:var(--gold);border-radius:12px;padding:0 18px;font-weight:800;white-space:nowrap}
+.msg{font-size:13px;font-weight:700;margin-top:8px;min-height:18px}
+.msg.ok{color:var(--green)}.msg.err{color:var(--red)}
+.payopt{margin-bottom:11px}
+.payopt .badge{font-size:11px;background:var(--golddim);color:var(--gold);border-radius:999px;padding:3px 10px;font-weight:800;margin-inline-start:8px}
+.payopt.soon{opacity:.45;pointer-events:none}
+.tabs{display:flex;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:4px;margin-bottom:18px}
+.tabs button{flex:1;padding:10px;border-radius:10px;font-weight:800;color:var(--muted)}
+.tabs button.on{background:var(--golddim);color:var(--gold)}
+.bigcheck{width:86px;height:86px;margin:26px auto 18px;border-radius:50%;background:var(--golddim);border:2px solid var(--gold);display:grid;place-items:center;font-size:38px;color:var(--gold);animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.kv{display:flex;justify-content:space-between;padding:9px 2px;border-bottom:1px dashed var(--line);font-size:14px}
+.kv span{color:var(--muted)}.kv b{font-weight:800}
+.adminbar{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;scrollbar-width:none}
+.adminbar::-webkit-scrollbar{display:none}
+.pill{font-size:11px;font-weight:800;border-radius:999px;padding:3px 10px}
+.pill.ok{background:rgba(123,201,138,.15);color:var(--green)}
+.pill.cncl{background:rgba(224,122,106,.15);color:var(--red)}
+.pill.done2{background:var(--golddim);color:var(--gold)}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font-size:20px;color:var(--gold)}
+.stat span{font-size:11px;color:var(--muted)}
+.mini{font-size:12px;padding:7px 12px;border-radius:10px;border:1px solid var(--line);font-weight:800;color:var(--muted)}
+.mini.gold{border-color:var(--gold2);color:var(--gold)}
+.mini.red{border-color:#5a2c25;color:var(--red)}
+.rowedit{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.center{text-align:center}
+.muted{color:var(--muted)}
+.spin{display:inline-block;width:20px;height:20px;border:2.5px solid var(--line);border-top-color:var(--gold);border-radius:50%;animation:sp 1s linear infinite;vertical-align:middle}
+@keyframes sp{to{transform:rotate(360deg)}}
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:99;background:var(--card2);border:1px solid var(--gold2);color:var(--txt);border-radius:12px;padding:11px 20px;font-weight:700;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+  <div class="logo" id="logo"></div>
+  <div class="topsp"></div>
+  <button class="tbtn" id="btnMy" onclick="go('#/my')"></button>
+  <button class="tbtn" id="btnLang" onclick="toggleLang()"></button>
+</div></header>
+<div class="wrap" id="app"><div class="center" style="padding:60px 0"><span class="spin"></span></div></div>
+<div class="summary" id="sumbar" style="display:none"><div class="sumin" id="sumin"></div></div>
+<div id="toastbox"></div>
+<script>
+/* ===== CONFIG ===== */
+const SUPA_URL='https://naqfsduideifbskotnym.supabase.co';
+const SUPA_KEY='sb_publishable_uDn-Jhn8dZkwELafDHxA9w_nnVdA-hF';
+const SITE={brandAr:'أمير',brandEn:'EMIR',subAr:'صالون حلاقة رجالي',subEn:'BARBERSHOP',
+ tagAr:'احجز كرسيك في دقيقة',tagEn:'Book your chair in a minute',
+ kickAr:'صالون أمير · وسط البلد',kickEn:'EMIR · DOWNTOWN',
+ phone:'01000000000',addrAr:'وسط البلد، القاهرة — الشارع الرئيسي',addrEn:'Downtown Cairo — Main St',
+ openH:12,closeH:23,stepMin:30,daysAhead:14};
+const sb=supabase.createClient(SUPA_URL,SUPA_KEY);
+/* ===== i18n ===== */
+const L={
+ar:{my:'حجوزاتي',signin:'دخول',newacc:'حساب جديد',signout:'خروج',admin:'الإدارة',
+ s1:'اختار خدماتك',s1b:'ممكن تختار أكتر من خدمة',s2:'الموعد والحلاق',s2b:'اختار الحلاق واليوم والساعة',
+ s3:'طريقة الدفع',s3b:'الدفع بيتم في المحل بعد الخدمة',s4:'حسابك',s4b:'سجل دخول أو اعمل حساب جديد عشان تثبت الحجز',
+ s5:'الحجز اتأكد!',s5b:'مستنيينك في المعاد',
+ next:'كمّل',confirm:'أكّد الحجز',back:'رجوع',
+ cats:{all:'الكل',cut:'قص شعر',beard:'دقن',offer:'عروض',care:'عناية'},
+ mins:'دقيقة',egp:'ج',anybarber:'أي حلاق متاح',anyb:'أسرع كرسي فاضي',
+ pickdate:'اختار اليوم',picktime:'اختار الساعة',noslots:'مفيش مواعيد فاضية في اليوم ده',
+ sum:'ملخص الحجز',servs:'الخدمات',subtotal:'المجموع',disc:'خصم',total:'الإجمالي',
+ disch:'كود خصم؟',discph:'اكتب الكود',apply:'طبّق',discok:'اتطبق خصم',discbad:'الكود مش صحيح',
+ paystore:'الدفع في المحل',paysub:'كاش أو كارت بعد ما تخلص',paysoon:'الدفع أونلاين',soon:'قريبًا',
+ email:'الإيميل',pass:'الباسورد',name:'الاسم',phoneh:'رقم الموبايل',fname:'الاسم بالكامل',
+ loginbtn:'سجل دخول',signupbtn:'اعمل حساب',have:'عندك حساب؟',newhere:'أول مرة؟',
+ logged:'مسجل دخول ك',editdata:'عدّل بياناتك',needlogin:'سجل دخول الأول عشان تكمل الحجز',
+ bookno:'رقم الحجز',bdate:'اليوم',btime:'الساعة',bbarber:'الحلاق',bserv:'الخدمات',bpay:'الدفع',
+ newbook:'احجز معاد تاني',mybooks:'حجوزاتي',cancel:'إلغاء الحجز',cancelled:'اتلغى',confirmed:'مؤكد',done2:'اتعمل',
+ upcoming:'جاية',past:'سابقة',nobook:'مفيش حجوزات لسه — احجز أول معاد!',
+ wrong:'حصل غلط، جرب تاني',slotgone:'المعاد ده اتحجز دلوقتي — اختار معاد تاني',fillall:'كمّل بياناتك الأول',
+ adm_b:'الحجوزات',adm_s:'الخدمات',adm_h:'الحلاقين',adm_d:'الخصومات',today:'النهارده',all:'الكل',upc:'الجاية',
+ mark:'تم',cncl:'إلغاء',add:'ضيف',save:'احفظ',actv:'شغال',price:'السعر',minsl:'الدقايق',code:'الكود',pct:'النسبة %',
+ notadmin:'الحساب ده مش حساب إدارة',todayb:'حجوزات النهارده',revenue:'دخل النهارده',upcomingb:'جاية',
+ loginadmin:'دخول الإدارة',customer:'العميل',loading:'بنحمّل...'},
+en:{my:'My bookings',signin:'Sign in',newacc:'New account',signout:'Sign out',admin:'Admin',
+ s1:'Pick your services',s1b:'You can pick more than one',s2:'Barber & time',s2b:'Pick your barber, day and time',
+ s3:'Payment',s3b:'You pay at the shop after your service',s4:'Your account',s4b:'Sign in or create an account to confirm',
+ s5:'Booking confirmed!',s5b:'See you on time',
+ next:'Continue',confirm:'Confirm booking',back:'Back',
+ cats:{all:'All',cut:'Haircuts',beard:'Beard',offer:'Offers',care:'Care'},
+ mins:'min',egp:'EGP',anybarber:'Any barber',anyb:'First free chair',
+ pickdate:'Pick a day',picktime:'Pick a time',noslots:'No free slots this day',
+ sum:'Booking summary',servs:'Services',subtotal:'Subtotal',disc:'Discount',total:'Total',
+ disch:'Discount code?',discph:'Enter code',apply:'Apply',discok:'Discount applied:',discbad:'Invalid code',
+ paystore:'Pay at the shop',paysub:'Cash or card after your service',paysoon:'Pay online',soon:'soon',
+ email:'Email',pass:'Password',name:'Name',phoneh:'Mobile number',fname:'Full name',
+ loginbtn:'Sign in',signupbtn:'Create account',have:'Have an account?',newhere:'First time?',
+ logged:'Signed in as',editdata:'Your details',needlogin:'Sign in first to finish booking',
+ bookno:'Booking no.',bdate:'Day',btime:'Time',bbarber:'Barber',bserv:'Services',bpay:'Payment',
+ newbook:'Book another',mybooks:'My bookings',cancel:'Cancel booking',cancelled:'Cancelled',confirmed:'Confirmed',done2:'Done',
+ upcoming:'Upcoming',past:'Past',nobook:'No bookings yet — book your first visit!',
+ wrong:'Something went wrong, try again',slotgone:'That slot was just taken — pick another',fillall:'Complete your details first',
+ adm_b:'Bookings',adm_s:'Services',adm_h:'Barbers',adm_d:'Discounts',today:'Today',all:'All',upc:'Upcoming',
+ mark:'Done',cncl:'Cancel',add:'Add',save:'Save',actv:'Active',price:'Price',minsl:'Mins',code:'Code',pct:'Percent',
+ notadmin:'This is not an admin account',todayb:"Today's bookings",revenue:"Today's revenue",upcomingb:'Upcoming',
+ loginadmin:'Admin sign in',customer:'Customer',loading:'Loading...'}
+};
+let lang=localStorage.getItem('emirLang')||'ar';
+const t=k=>{const v=L[lang][k];return v===undefined?k:v};
+const tc=k=>L[lang].cats[k]||k;
+/* ===== state ===== */
+let session=null,profile={name:'',phone:''},isAdmin=false;
+let services=[],barbers=[],busy=[];
+let B={serv:[],barber:null,date:null,time:null,disc:null,discPct:0,step:1,cat:'all'};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nm=o=>lang==='ar'?o.name_ar:o.name_en;
+const money=n=>n+' '+t('egp');
+const toast=m=>{const d=document.createElement('div');d.className='toast';d.textContent=m;document.getElementById('toastbox').appendChild(d);setTimeout(()=>d.remove(),2600)};
+const sel=id=>document.getElementById(id);
+const dName=ds=>{const d=new Date(ds+'T00:00:00');return d.toLocaleDateString(lang==='ar'?'ar-EG':'en-GB',{weekday:'short'})};
+const dNum=ds=>ds.slice(8,10);
+const dFull=ds=>new Date(ds+'T00:00:00').toLocaleDateString(lang==='ar'?'ar-EG':'en-GB',{weekday:'long',day:'numeric',month:'long'});
+const tFmt=tm=>{let[h,m]=tm.split(':').map(Number);const ap=h>=12?(lang==='ar'?'م':'PM'):(lang==='ar'?'ص':'AM');h=h%12||12;return `${h}:${String(m).padStart(2,'0')} ${ap}`};
+const t24=(h,m)=>`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
+const minsOf=tm=>{const[a,b]=tm.split(':').map(Number);return a*60+b};
+const totalMins=()=>B.serv.reduce((a,s)=>a+s.mins,0);
+const subT=()=>B.serv.reduce((a,s)=>a+s.price,0);
+const grandT=()=>Math.round(subT()*(1-B.discPct/100));
+function todayStr(off=0){const d=new Date();d.setDate(d.getDate()+off);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+/* ===== data ===== */
+async function loadBase(){
+  const [s,b]=await Promise.all([
+    sb.from('services').select('*').order('sort'),
+    sb.from('barbers').select('*').order('sort')]);
+  services=(s.data||[]).filter(x=>x.active);barbers=(b.data||[]).filter(x=>x.active);
+}
+async function loadBusy(dateStr){
+  const from=dateStr+'T00:00:00+02:00',to=dateStr+'T23:59:59+02:00';
+  const {data}=await sb.from('booked_slots').select('*').gte('starts_at',from).lte('starts_at',to);
+  busy=data||[];
+}
+function slotFree(tm,barberId){
+  const st=minsOf(tm),en=st+totalMins();
+  const list=barberId?busy.filter(x=>x.barber_id===barberId):busy;
+  if(barberId){
+    return !list.some(x=>{const bs=minsOf(new Date(x.starts_at).getHours()+':'+String(new Date(x.starts_at).getMinutes()).padStart(2,'0'));const be=bs+minsDur(x);return st<be&&en>bs});
+  }
+  return barbers.some(bb=>slotFree(tm,bb.id));
+}
+function minsDur(x){return Math.round((new Date(x.ends_at)-new Date(x.starts_at))/60000)}
+function busyLocal(x){const d=new Date(x.starts_at);return t24(d.getHours(),d.getMinutes())}
+function freeBarberAt(tm){
+  if(B.barber)return B.barber;
+  return barbers.find(bb=>slotFree(tm,bb.id));
+}
+function allSlots(){
+  const out=[];const now=new Date();const isToday=B.date===todayStr();
+  for(let h=SITE.openH;h<SITE.closeH;h++)for(let m=0;m<60;m+=SITE.stepMin){
+    const tm=t24(h,m);
+    if(isToday&&minsOf(tm)<=now.getHours()*60+now.getMinutes()+20)continue;
+    if(minsOf(tm)+totalMins()>SITE.closeH*60)continue;
+    out.push(tm);
+  }
+  return out;
+}
+/* ===== booking flow ===== */
+function stepHead(){
+  return `<div class="stepsbar">${[1,2,3,4,5].map(i=>`<i class="${B.step>=i?'done':''}"></i>`).join('')}</div>`;
+}
+function render(){
+  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  sel('btnMy').textContent=session?t('my'):t('signin');
+  sel('btnLang').textContent=lang==='ar'?'EN':'عربي';
+  sel('logo').innerHTML=lang==='ar'?`<b>${SITE.brandAr}</b><small>${SITE.subAr}</small>`:`${SITE.brandEn}<small>${SITE.subEn}</small>`;
+  document.title=(lang==='ar'?SITE.brandAr+' | '+SITE.tagAr:SITE.brandEn+' | '+SITE.tagEn);
+  const r=location.hash;
+  if(r.startsWith('#/admin'))return renderAdmin();
+  if(r.startsWith('#/my'))return renderMy();
+  renderBook();
+}
+function renderBook(){
+  const app=sel('app'),sb2=sel('sumbar');
+  if(B.step===5){sb2.style.display='none';app.innerHTML=stepHead()+vDone();return}
+  sb2.style.display='';
+  let h=`<div class="hero"><div class="kick">${lang==='ar'?SITE.kickAr:SITE.kickEn}</div><h1>${lang==='ar'?SITE.tagAr:SITE.tagEn}</h1></div>`;
+  h+=stepHead();
+  if(B.step===1)h+=vServ();else if(B.step===2)h+=vTime();else if(B.step===3)h+=vPay();else h+=vAcct();
+  app.innerHTML=h;
+  renderSum();
+}
+function vServ(){
+  const cats=['all','cut','beard','offer','care'];
+  const list=services.filter(s=>B.cat==='all'||s.cat===B.cat);
+  return `<div class="stepttl">${t('s1')}</div><div class="stepsub">${t('s1b')}</div>
+  <div class="chips">${cats.map(c=>`<button class="chip ${B.cat===c?'on':''}" onclick="B.cat='${c}';render()">${tc(c)}</button>`).join('')}</div>
+  ${list.map(s=>{const on=B.serv.some(x=>x.id===s.id);
+   return `<div class="card ${on?'sel':''}" onclick="toggleServ('${s.id}')">
+    <div class="ck">✓</div><div class="grow"><h3>${esc(nm(s))}</h3><div class="meta">${s.mins} ${t('mins')}</div></div>
+    <div class="price">${money(s.price)}</div></div>`}).join('')}`;
+}
+function toggleServ(id){
+  const i=B.serv.findIndex(x=>x.id===id);
+  if(i>=0)B.serv.splice(i,1);else B.serv.push(services.find(x=>x.id===id));
+  render();
+}
+function vTime(){
+  let h=`<div class="stepttl">${t('s2')}</div><div class="stepsub">${t('s2b')}</div>
+  <div class="seclabel">${t('bbarber')}</div>
+  <div class="card ${B.barber===null?'sel':''}" onclick="pickBarber(null)"><div class="avt">⚡</div><div class="grow"><h3>${t('anybarber')}</h3><div class="meta">${t('anyb')}</div></div><div class="ck">✓</div></div>
+  ${barbers.map(b=>`<div class="card ${B.barber===b.id?'sel':''}" onclick="pickBarber('${b.id}')"><div class="avt">${esc(nm(b)[0])}</div><div class="grow"><h3>${esc(nm(b))}</h3></div><div class="ck">✓</div></div>`).join('')}
+  <div class="seclabel">${t('pickdate')}</div>
+  <div class="dates">${Array.from({length:SITE.daysAhead},(_,i)=>{const d=todayStr(i);return `<button class="date ${B.date===d?'on':''}" onclick="pickDate('${d}')">${dName(d)}<b>${dNum(d)}</b></button>`}).join('')}</div>`;
+  if(B.date){
+    const slots=allSlots();
+    h+=`<div class="seclabel">${t('picktime')}</div>`;
+    h+=slots.length?`<div class="slots">${slots.map(tm=>{const free=slotFree(tm,B.barber);return `<button class="slot ${B.time===tm?'on':''} ${free?'':'taken'}" onclick="B.time='${tm}';render()">${tFmt(tm)}</button>`}).join('')}</div>`
+      :`<div class="stepsub center" style="padding:22px 0">${t('noslots')}</div>`;
+  }
+  return h;
+}
+async function pickBarber(id){B.barber=id;B.time=null;render()}
+async function pickDate(d){B.date=d;B.time=null;render();await loadBusy(d);render()}
+function vPay(){
+  return `<div class="stepttl">${t('s3')}</div><div class="stepsub">${t('s3b')}</div>
+  <div class="card sel payopt"><div class="ck">✓</div><div class="grow"><h3>${t('paystore')}<span class="badge">${lang==='ar'?'المتاح دلوقتي':'available'}</span></h3><div class="meta">${t('paysub')}</div></div><div style="font-size:24px">💵</div></div>
+  <div class="card payopt soon"><div class="ck"></div><div class="grow"><h3>${t('paysoon')}<span class="badge">${t('soon')}</span></h3><div class="meta">Paymob / Kashier</div></div><div style="font-size:24px">💳</div></div>
+  <div class="seclabel">${t('disch')}</div>
+  <div class="disc"><input id="dcode" placeholder="${t('discph')}" value="${B.disc||''}" ${B.disc?'disabled':''}><button onclick="applyDisc()">${t('apply')}</button></div>
+  <div class="msg ${B.disc?'ok':''}" id="dmsg">${B.disc?t('discok')+' '+B.disc+' ('+B.discPct+'%)':''}</div>`;
+}
+async function applyDisc(){
+  const code=sel('dcode').value.trim().toUpperCase();if(!code)return;
+  const {data}=await sb.from('discounts').select('*').eq('code',code).eq('active',true).maybeSingle();
+  if(data){B.disc=data.code;B.discPct=data.pct}else{B.disc=null;B.discPct=0;sel('dmsg').className='msg err';sel('dmsg').textContent=t('discbad')}
+  render();if(!data){sel('dmsg').className='msg err';sel('dmsg').textContent=t('discbad')}
+}
+let authMode='login';
+function vAcct(){
+  if(session){
+    return `<div class="stepttl">${t('s4')}</div><div class="stepsub">${t('logged')} ${esc(session.user.email)}</div>
+    <div class="field"><label>${t('fname')}</label><input id="pname" value="${esc(profile.name)}" placeholder="${t('fname')}"></div>
+    <div class="field"><label>${t('phoneh')}</label><input id="pphone" value="${esc(profile.phone)}" placeholder="01xxxxxxxxx" inputmode="tel" style="direction:ltr;text-align:${lang==='ar'?'right':'left'}"></div>`;
+  }
+  return `<div class="stepttl">${t('s4')}</div><div class="stepsub">${t('needlogin')}</div>
+  <div class="tabs"><button class="${authMode==='login'?'on':''}" onclick="authMode='login';render()">${t('have')}</button><button class="${authMode==='signup'?'on':''}" onclick="authMode='signup';render()">${t('newhere')}</button></div>
+  ${authMode==='signup'?`<div class="field"><label>${t('fname')}</label><input id="aname" placeholder="${t('fname')}"></div>
+  <div class="field"><label>${t('phoneh')}</label><input id="aphone" placeholder="01xxxxxxxxx" inputmode="tel" style="direction:ltr;text-align:${lang==='ar'?'right':'left'}"></div>`:''}
+  <div class="field"><label>${t('email')}</label><input id="aemail" type="email" placeholder="you@mail.com" style="direction:ltr;text-align:${lang==='ar'?'right':'left'}"></div>
+  <div class="field"><label>${t('pass')}</label><input id="apass" type="password" placeholder="••••••••" style="direction:ltr;text-align:${lang==='ar'?'right':'left'}"></div>
+  <div class="msg" id="amsg"></div>`;
+}
+async function doAuth(){
+  const em=sel('aemail').value.trim(),pw=sel('apass').value,m=sel('amsg');
+  m.className='msg';m.textContent=t('loading');
+  let r;
+  if(authMode==='signup'){
+    const nm2=sel('aname').value.trim(),ph=sel('aphone').value.trim();
+    if(!nm2||!ph||!em||pw.length<6){m.className='msg err';m.textContent=t('fillall');return}
+    profile={name:nm2,phone:ph};
+    r=await sb.auth.signUp({email:em,password:pw,options:{data:{name:nm2,phone:ph}}});
+  }else{
+    if(!em||!pw){m.className='msg err';m.textContent=t('fillall');return}
+    r=await sb.auth.signInWithPassword({email:em,password:pw});
+  }
+  if(r.error){m.className='msg err';m.textContent=r.error.message;return}
+  if(r.data.user){const md=r.data.user.user_metadata||{};if(md.name&&!profile.name)profile={name:md.name,phone:md.phone||''}}
+  m.textContent='';
+}
+function vDone(){
+  const b=B.done;
+  return `<div class="bigcheck">✓</div>
+  <div class="stepttl center">${t('s5')}</div><div class="stepsub center">${t('s5b')}</div>
+  <div class="card" style="display:block">
+    <div class="kv"><span>${t('bookno')}</span><b style="direction:ltr">${b.no}</b></div>
+    <div class="kv"><span>${t('bdate')}</span><b>${dFull(b.date)}</b></div>
+    <div class="kv"><span>${t('btime')}</span><b>${tFmt(b.time)}</b></div>
+    <div class="kv"><span>${t('bbarber')}</span><b>${esc(b.barberName)}</b></div>
+    <div class="kv"><span>${t('bserv')}</span><b>${b.servNames.map(esc).join(' + ')}</b></div>
+    ${b.disc?`<div class="kv"><span>${t('disc')}</span><b>${b.disc} (${b.discPct}%)</b></div>`:''}
+    <div class="kv"><span>${t('total')}</span><b style="color:var(--gold)">${money(b.total)}</b></div>
+    <div class="kv" style="border:none"><span>${t('bpay')}</span><b>${t('paystore')}</b></div>
+  </div>
+  <button class="cta" onclick="go('#/my')">${t('mybooks')}</button>
+  <button class="cta2" onclick="resetB();go('#/')">${t('newbook')}</button>`;
+}
+function resetB(){B={serv:[],barber:null,date:null,time:null,disc:null,discPct:0,step:1,cat:'all'}}
+function renderSum(){
+  const el=sel('sumin');
+  if(!B.serv.length){el.innerHTML=`<div class="sumrow"><span>${t('sum')}</span><b>—</b></div><button class="cta" disabled>${t('next')}</button>`;return}
+  const lbl={1:t('next'),2:t('next'),3:t('next'),4:t('confirm')}[B.step];
+  el.innerHTML=`<div class="sumrow"><span>${t('servs')}: ${B.serv.length} · ${totalMins()} ${t('mins')}${B.time?' · '+tFmt(B.time):''}</span><b>${money(subT())}</b></div>
+  ${B.discPct?`<div class="sumrow"><span>${t('disc')} ${B.disc}</span><b style="color:var(--green)">-${B.discPct}%</b></div>`:''}
+  <div class="sumrow"><span>${t('total')}</span><span class="gold">${money(grandT())}</span></div>
+  <button class="cta" id="ctab" onclick="nextStep()">${lbl}</button>
+  ${B.step>1?`<button class="cta2" onclick="B.step--;render()">${t('back')}</button>`:''}`;
+}
+async function nextStep(){
+  if(B.step===1){if(!B.serv.length)return;B.step=2;render();return}
+  if(B.step===2){if(!B.date||!B.time)return;B.step=3;render();return}
+  if(B.step===3){B.step=4;render();return}
+  if(B.step===4){
+    if(!session){
+      await doAuth();
+      const s2=(await sb.auth.getSession()).data.session;
+      if(!s2){render();return}
+    }
+    if(session){
+      const n=sel('pname'),p=sel('pphone');
+      if(n){profile.name=n.value.trim();profile.phone=p.value.trim()}
+      if(!profile.name||!profile.phone){toast(t('fillall'));return}
+    }
+    await confirmBooking();
+  }
+}
+async function confirmBooking(){
+  const bb=B.barber?barbers.find(x=>x.id===B.barber):freeBarberAt(B.time);
+  if(!bb||!slotFree(B.time,bb.id)){toast(t('slotgone'));B.step=2;await loadBusy(B.date);render();return}
+  const st=minsOf(B.time),en=st+totalMins();
+  const startsAt=B.date+'T'+t24(Math.floor(st/60),st%60)+':00+02:00';
+  const endsAt=B.date+'T'+t24(Math.floor(en/60),en%60)+':00+02:00';
+  const row={user_id:session.user.id,customer_name:profile.name,phone:profile.phone,
+    barber_id:bb.id,starts_at:startsAt,ends_at:endsAt,
+    services:B.serv.map(s=>({name_ar:s.name_ar,name_en:s.name_en,price:s.price,mins:s.mins})),
+    total:grandT(),discount_code:B.disc,discount_pct:B.discPct};
+  sel('ctab').disabled=true;sel('ctab').innerHTML='<span class="spin"></span>';
+  const {data,error}=await sb.from('bookings').insert(row).select().single();
+  if(error){toast(error.code==='23505'?t('slotgone'):t('wrong'));if(error.code==='23505'){B.step=2;await loadBusy(B.date)}render();return}
+  B.done={no:'EM-'+data.id.slice(0,4).toUpperCase(),date:B.date,time:B.time,barberName:nm(bb),
+    servNames:B.serv.map(s=>nm(s)),total:grandT(),disc:B.disc,discPct:B.discPct};
+  B.step=5;render();
+}
+function bkLocal(b){const d=new Date(b.starts_at);return {d:`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,tm:t24(d.getHours(),d.getMinutes())}}
+async function renderMy(){
+  if(!session){sel('app').innerHTML=`<div class="stepttl center">${t('mybooks')}</div><div class="msg">${t('needlogin')}</div><button class="cta" onclick="authMode='login';go('#/')">${t('s4')}</button>`;return}
+  const {data}=await sb.from('bookings').select('*,barbers(name_ar,name_en)').eq('user_id',session.user.id).order('starts_at',{ascending:false}).limit(20);
+  const rows=data||[];
+  const upcoming=rows.filter(b=>b.status!=='cancelled'&&new Date(b.starts_at)>=new Date());
+  const past=rows.filter(b=>!(b.status!=='cancelled'&&new Date(b.starts_at)>=new Date()));
+  const card=b=>{
+    const {d,tm}=bkLocal(b);
+    return `<div class="brow"><div>
+      <b>${b.services.map(s=>esc(lang==='ar'?s.name_ar:s.name_en)).join(' + ')}</b>
+      <span>${dFull(d)} · ${tFmt(tm)} · ${esc(lang==='ar'?b.barbers.name_ar:b.barbers.name_en)}</span>
+      <span>${b.status==='done'?t('done'):b.status==='cancelled'?t('cancelled'):t('confirmed')} · ${money(b.total)}</span>
+    </div>
+    ${b.status==='upcoming'?`<button class="cta2" style="margin:0;padding:8px 14px;font-size:12px" onclick="cancelB('${b.id}')">${t('cancel')}</button>`:''}
+    </div>`;
+  };
+  sel('app').innerHTML=`<div class="stepttl">${t('mybooks')}</div>
+  <div class="seclabel">${t('upcoming')}</div>
+  ${upcoming.length?upcoming.map(card).join(''):`<div class="msg">${t('nobooks')}</div>`}
+  <div class="seclabel">${t('past')}</div>
+  ${past.length?past.map(card).join(''):`<div class="msg">${t('nobooks')}</div>`}`;
+}
+async function cancelB(id){
+  const {error}=await sb.rpc('cancel_booking',{p_id:id});
+  if(error){toast(error.message);return}
+  toast(t('cancelled'));renderMy();
+}
+let adminTab='bookings';
+async function renderAdmin(){
+  if(!session||!isAdmin){
+    sel('app').innerHTML=`<div class="stepttl">${t('adminlogin')}</div><div class="stepsub">${t('needlogin')}</div>
+    <div class="field"><label>${t('email')}</label><input id="adem" type="email" style="direction:ltr"></div>
+    <div class="field"><label>${t('pass')}</label><input id="adpw" type="password" style="direction:ltr"></div>
+    <div class="msg" id="admsg"></div>
+    <button class="cta" onclick="adminLogin()">${t('have')}</button>`;return}
+  const tb=(k,l)=>`<button class="${adminTab===k?'on':''}" onclick="adminTab='${k}';renderAdmin()">${l}</button>`;
+  let body='';
+  if(adminTab==='bookings')body=await adminBookings();
+  if(adminTab==='services')body=await adminServices();
+  if(adminTab==='barbers')body=await adminBarbers();
+  if(adminTab==='discounts')body=await adminDiscounts();
+  sel('app').innerHTML=`<div class="stepttl">${t('dash')}</div>
+  <div class="stats">${await adminStats()}</div>
+  <div class="tabs" style="grid-template-columns:repeat(4,1fr)">${tb('bookings',t('abookings'))}${tb('services',t('aservices'))}${tb('barbers',t('abarbers'))}${tb('discounts',t('adiscounts'))}</div>
+  ${body}`;
+}
+async function adminStats(){
+  const today=todayStr();
+  const [{count:td},{count:tot},{data:rev}]=await Promise.all([
+    sb.from('bookings').select('*',{count:'exact',head:true}).eq('status','upcoming').gte('starts_at',today+'T00:00:00+02:00').lt('starts_at',today+'T23:59:59+02:00'),
+    sb.from('bookings').select('*',{count:'exact',head:true}),
+    sb.from('bookings').select('total').neq('status','cancelled')]);
+  const revSum=(rev||[]).reduce((a,b)=>a+b.total,0);
+  return `<div class="stat"><b>${td||0}</b><span>${t('todayb')}</span></div>
+  <div class="stat"><b>${tot||0}</b><span>${t('totalb')}</span></div>
+  <div class="stat"><b>${money(revSum)}</b><span>${t('revenue')}</span></div>`;
+}
+async function adminBookings(){
+  const {data}=await sb.from('bookings').select('*,barbers(name_ar,name_en)').order('starts_at',{ascending:false}).limit(50);
+  const rows=data||[];
+  if(!rows.length)return `<div class="msg">${t('nobooks')}</div>`;
+  return rows.map(b=>{
+    const {d,tm}=bkLocal(b);
+    return `<div class="brow"><div>
+      <b>${esc(b.customer_name)} <span style="color:var(--muted);font-weight:400;font-size:11px;direction:ltr">${esc(b.phone)}</span></b>
+      <span>${b.services.map(s=>esc(lang==='ar'?s.name_ar:s.name_en)).join(' + ')}</span>
+      <span>${dFull(d)} · ${tFmt(tm)} · ${esc(lang==='ar'?b.barbers.name_ar:b.barbers.name_en)} · ${money(b.total)} · ${b.status==='done'?t('done'):b.status==='cancelled'?t('cancelled'):t('confirmed')}</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      ${b.status==='upcoming'?`<button class="cta2" style="margin:0;padding:6px 10px;font-size:11px" onclick="adminSetStatus('${b.id}','done')">${t('done')}</button>
+      <button class="cta2" style="margin:0;padding:6px 10px;font-size:11px" onclick="adminSetStatus('${b.id}','cancelled')">${t('cancel')}</button>`:''}
+    </div></div>`;
+  }).join('');
+}
+async function adminSetStatus(id,status){
+  await sb.from('bookings').update({status}).eq('id',id);renderAdmin();
+}
+async function adminServices(){
+  const add=`<div class="seclabel">${t('addnew')}</div>
+  <div class="field"><input id="sn_ar" placeholder="${t('n_ar')}"></div>
+  <div class="field"><input id="sn_en" placeholder="${t('n_en')}" style="direction:ltr"></div>
+  <div style="display:flex;gap:8px">
+  <div class="field" style="flex:1"><input id="sp" type="number" placeholder="${t('price')}"></div>
+  <div class="field" style="flex:1"><input id="sm" type="number" placeholder="${t('mins')}"></div></div>
+  <div class="field"><select id="sc">${['cut','beard','offer','care'].map(c=>`<option value="${c}">${tc(c)}</option>`).join('')}</select></div>
+  <button class="cta" onclick="addService()">${t('save')}</button>`;
+  const list=services.map(s=>`<div class="brow"><div><b>${esc(s.name_ar)} · ${esc(s.name_en)}</b><span>${t(s.cat)} · ${money(s.price)} · ${s.mins} ${t('mins')}</span></div>
+  <button class="cta2" style="margin:0;padding:6px 10px;font-size:11px" onclick="delService('${s.id}')">${t('del')}</button></div>`).join('');
+  return list+add;
+}
+async function addService(){
+  const row={name_ar:sel('sn_ar').value.trim(),name_en:sel('sn_en').value.trim(),price:+sel('sp').value,mins:+sel('sm').value,cat:sel('sc').value,active:true};
+  if(!row.name_ar||!row.name_en||!row.price||!row.mins){toast(t('fillall'));return}
+  const {error}=await sb.from('services').insert(row);
+  if(error){toast(error.message);return}
+  await loadBase();renderAdmin();
+}
+async function delService(id){
+  await sb.from('services').delete().eq('id',id);await loadBase();renderAdmin();
+}
+async function adminBarbers(){
+  const add=`<div class="seclabel">${t('addnew')}</div>
+  <div class="field"><input id="bn_ar" placeholder="${t('n_ar')}"></div>
+  <div class="field"><input id="bn_en" placeholder="${t('n_en')}" style="direction:ltr"></div>
+  <div class="field"><input id="bt" placeholder="${t('titlef')}"></div>
+  <div class="field"><input id="bemo" placeholder="${t('emoji')} (✂️)" style="direction:ltr"></div>
+  <button class="cta" onclick="addBarber()">${t('save')}</button>`;
+  const list=barbers.map(b=>`<div class="brow"><div><b>${b.emoji||'💈'} ${esc(b.name_ar)} · ${esc(b.name_en)}</b><span>${esc(b.title||'')}</span></div>
+  <button class="cta2" style="margin:0;padding:6px 10px;font-size:11px" onclick="delBarber('${b.id}')">${t('del')}</button></div>`).join('');
+  return list+add;
+}
+async function addBarber(){
+  const row={name_ar:sel('bn_ar').value.trim(),name_en:sel('bn_en').value.trim(),title:sel('bt').value.trim(),emoji:sel('bemo').value.trim()||'💈',active:true};
+  if(!row.name_ar||!row.name_en){toast(t('fillall'));return}
+  const {error}=await sb.from('barbers').insert(row);
+  if(error){toast(error.message);return}
+  await loadBase();renderAdmin();
+}
+async function delBarber(id){
+  await sb.from('barbers').delete().eq('id',id);await loadBase();renderAdmin();
+}
+async function adminDiscounts(){
+  const {data}=await sb.from('discounts').select('*').order('code');
+  const add=`<div class="seclabel">${t('addnew')}</div>
+  <div style="display:flex;gap:8px">
+  <div class="field" style="flex:1"><input id="dc" placeholder="CODE" style="direction:ltr"></div>
+  <div class="field" style="flex:1"><input id="dp" type="number" placeholder="${t('pct')}"></div></div>
+  <button class="cta" onclick="addDisc()">${t('save')}</button>`;
+  const list=(data||[]).map(d=>`<div class="brow"><div><b style="direction:ltr">${esc(d.code)}</b><span>${d.pct}% · ${d.active?t('active'):t('inactive')}</span></div>
+  <div style="display:flex;gap:6px"><button class="cta2" style="margin:0;padding:6px 10px;font-size:11px" onclick="togDisc('${d.id}',${!d.active})">${d.active?t('inactive'):t('active')}</button>
+  <button class="cta2" style="margin:0;padding:6px 10px;font-size:11px" onclick="delDisc('${d.id}')">${t('del')}</button></div></div>`).join('');
+  return list+add;
+}
+async function addDisc(){
+  const code=sel('dc').value.trim().toUpperCase(),pct=+sel('dp').value;
+  if(!code||!pct){toast(t('fillall'));return}
+  const {error}=await sb.from('discounts').insert({code,pct,active:true});
+  if(error){toast(error.message);return}
+  renderAdmin();
+}
+async function togDisc(id,active){await sb.from('discounts').update({active}).eq('id',id);renderAdmin()}
+async function delDisc(id){await sb.from('discounts').delete().eq('id',id);renderAdmin()}
+async function adminLogin(){
+  const em=sel('adem').value.trim(),pw=sel('adpw').value,m=sel('admsg');
+  m.className='msg';m.textContent=t('loading');
+  const {data,error}=await sb.auth.signInWithPassword({email:em,password:pw});
+  if(error){m.className='msg err';m.textContent=error.message;return}
+  await checkAdmin();
+  if(!isAdmin){await sb.auth.signOut();m.className='msg err';m.textContent=t('wrong');return}
+  m.textContent='';renderAdmin();
+}
+/* extra keys */
+Object.assign(L.ar,{done:'اتعمل',nobooks:'مفيش حجوزات لسه',adminlogin:'دخول الإدارة',dash:'لوحة الإدارة',
+ abookings:'الحجوزات',aservices:'الخدمات',abarbers:'الحلاقين',adiscounts:'الخصومات',addnew:'ضيف جديد',
+ n_ar:'الاسم بالعربي',n_en:'الاسم بالإنجليزي',del:'امسح',titlef:'اللقب (مثال: حلاق أول)',emoji:'إيموجي',
+ active:'شغال',inactive:'واقف',totalb:'كل الحجوزات',revenueAll:'إجمالي الدخل'});
+Object.assign(L.en,{done:'Done',nobooks:'No bookings yet',adminlogin:'Admin sign in',dash:'Dashboard',
+ abookings:'Bookings',aservices:'Services',abarbers:'Barbers',adiscounts:'Discounts',addnew:'Add new',
+ n_ar:'Arabic name',n_en:'English name',del:'Delete',titlef:'Title (e.g. Senior barber)',emoji:'Emoji',
+ active:'Active',inactive:'Paused',totalb:'Total bookings',revenueAll:'Total revenue'});
+/* ===== shell ===== */
+function go(h){if(location.hash===h){render()}else{location.hash=h}}
+async function signOut(){await sb.auth.signOut();session=null;isAdmin=false;profile={name:'',phone:''};resetB();go('#/');render()}
+function toggleLang(){lang=lang==='ar'?'en':'ar';localStorage.setItem('emirLang',lang);render()}
+async function checkAdmin(){
+  const {data}=await sb.auth.getUser();
+  isAdmin=!!(data&&data.user&&data.user.app_metadata&&data.user.app_metadata.role==='admin');
+}
+async function init(){
+  const {data}=await sb.auth.getSession();
+  session=data.session;
+  if(session){const md=session.user.user_metadata||{};profile={name:md.name||'',phone:md.phone||''};await checkAdmin()}
+  sb.auth.onAuthStateChange(async(e,s)=>{
+    session=s;
+    if(s){const md=s.user.user_metadata||{};if(!profile.name)profile={name:md.name||'',phone:md.phone||''};await checkAdmin()}
+    else{isAdmin=false}
+    render();
+  });
+  window.addEventListener('hashchange',render);
+  await loadBase();
+  render();
+}
+init();
+</script>
+</body>
+</html>
